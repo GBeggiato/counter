@@ -88,10 +88,7 @@ where
     /// if found, returns key, else none
     pub fn pop(&mut self, key: &T) -> Option<T> {
         self.inner.entry(*key).and_modify(|v| *v -= 1).or_insert(0);
-        match self.remove(key) {
-            Some(_) => Some(*key),
-            None => None,
-        }
+        self.remove(key).map(|_| *key)
     }
 
     pub fn get(&self, key: &T) -> usize {
@@ -135,5 +132,9 @@ where
                 }
             }
         }
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.inner.is_empty()
     }
 }
